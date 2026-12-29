@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+<title>頁隙書店 · MARGIN BOOKS ｜ 虛構示範</title>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4Z"/></symbol>
+<symbol id="book" viewBox="0 0 48 44"><path d="M24 41Q15 34 2 34V6Q16 6 24 14Q32 6 46 6V34Q33 34 24 41ZM24 15V41M8 1Q17 1 24 9Q31 1 40 1M8 14Q16 14 19 18M29 18Q33 14 40 14M8 21Q16 21 19 25M29 25Q33 21 40 21"/></symbol>
+</defs></svg>
+<a href="#shelf" class="skip">跳到書架</a>
+<div class="layout">
+<header>
+ <a class="logo" href="#top" aria-label="頁隙書店回頁首"><svg aria-hidden="true"><use href="#book"/></svg><span>頁隙書店<small>MARGIN BOOKS</small></span></a>
+ <p class="notice">虛構示範 · AI 協助 · 非真實客戶</p>
+ <button class="openList"><svg aria-hidden="true"><use href="#tag"/></svg>我的書單 <span class="count">0</span></button>
+</header>
+<nav aria-label="書目分類"><h2>書目分類 <small>INDEX</small></h2><div id="genres"></div></nav>
+<aside><img src="assets/cat.svg" alt="" width="128" height="100"><p>在字裡行間，<br>留一點空白。</p><small>獨立書店　•　閱讀選集</small></aside>
+<main>
+<section class="feature" aria-label="本月選讀">
+ <div class="still"><div class="volume"><img id="heroBook" src="assets/01.svg" alt=""></div>
+ <svg class="seal" viewBox="0 0 110 110" aria-hidden="true"><defs><path id="loop" d="M55 55m-40 0a40 40 0 1 1 80 0a40 40 0 1 1 -80 0"/></defs><circle cx="55" cy="55" r="53"/><text><textPath href="#loop" textLength="251"> MARGIN BOOKS ✳ STAFF PICK ✳ </textPath></text><use href="#book" x="29" y="31" width="52" height="48"/></svg>
+ </div>
+ <div class="copy">
+ <div class="issue"><span>本月選讀</span> EDITOR’S PICK</div>
+ <div aria-live="polite" aria-atomic="true"><h1 id="featureTitle"></h1><p id="intro"></p></div>
+ <div class="actions"><button id="sample" class="primary">翻開試讀 <span aria-hidden="true">↗</span></button><button id="save"></button></div>
+ <div class="pager"><button id="prev" aria-label="上一本選讀">←</button><span id="number">01 / 03</span><button id="next" aria-label="下一本選讀">→</button></div>
+ </div>
+</section>
+<section id="shelf" tabindex="-1" aria-label="分類書架">
+ <div class="tools"><h2 id="heading">全部書目</h2><span role="status" id="found"></span>
+  <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="q" autocomplete="off" aria-label="搜尋虛構書名或主題" placeholder="搜尋書名或主題" maxlength="32"></label>
+ </div>
+ <p class="hint">點書封試讀，按書籤收藏。書目皆為虛構。</p>
+ <div id="books"></div>
+ <div id="empty" hidden><img src="assets/cat.svg" alt="" width="93"><h3>這一格書架還是空的。</h3><p>試試其他分類，或縮短搜尋詞。</p><button class="primary" id="all">顯示全部書目</button></div>
+ <button class="openList bottom">查看我的書單　<span class="count">0</span></button>
+</section>
+<footer><p>頁隙書店為虛構示範，AI 協助創作，非真實客戶。<br>只供本機預覽，不收送個資、不預訂、不購票、不付款。</p><a href="#top">回頁首 ↑</a></footer>
+</main>
+</div>
+<dialog id="drawer" aria-labelledby="dialogTitle" aria-describedby="safe">
+ <div class="bar"><small>MARGIN BOOKS　／　頁隙書店</small><button id="close" aria-label="關閉" autofocus>×</button></div>
+ <div id="panel"></div>
+ <p id="safe">本機示範，關閉或重新載入網頁後清單會消失。<br>不收送個資、不預訂、不購票、不付款。</p>
+</dialog>
+<p class="sr" id="msg" role="status"></p>
+</body></html>
